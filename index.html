@@ -18,8 +18,9 @@
       --card-bg: #0d0d0d;
       --text: #ffffff;
       --muted: #888888;
-      --accent: #ffffff; /* Diubah dari merah ke putih */
-      --border: #222222;
+      --accent: #e60000; /* Tema diubah menjadi merah menyala */
+      --accent-hover: #ff1a1a;
+      --border: #2a0a0a; /* Border sedikit bernuansa merah gelap */
     }
 
     body {
@@ -32,7 +33,7 @@
     /* TOP MARQUEE RUNNING TEXT */
     .marquee {
       background-color: var(--accent);
-      color: #000000; /* Teks diubah jadi hitam agar kontras dengan background putih */
+      color: #ffffff; /* Teks putih agar kontras tajam di atas merah */
       padding: 6px 0;
       overflow: hidden;
       white-space: nowrap;
@@ -113,6 +114,11 @@
       font-size: 0.9rem;
       color: var(--text);
       cursor: pointer;
+      font-weight: 700;
+    }
+
+    .nav-icons span:hover {
+      color: var(--accent);
     }
 
     /* DROPDOWN MENU ALA SNSB */
@@ -122,8 +128,8 @@
       top: 100%;
       left: 0;
       width: 100vw;
-      background-color: #000000;
-      border-bottom: 1px solid var(--border);
+      background-color: #050000;
+      border-bottom: 1px solid var(--accent);
       padding: 30px 5%;
       z-index: 999;
       grid-template-columns: repeat(3, 150px);
@@ -159,13 +165,13 @@
 
     /* PAGE CONTAINER SYSTEM (PAGE SWITCHING) */
     .page-section {
-      display: none; /* Sembunyikan semua halaman secara default */
+      display: none;
       min-height: 75vh;
       animation: fadeIn 0.3s ease-in-out;
     }
 
     .page-section.active {
-      display: block; /* Tampilkan halaman yang aktif */
+      display: block;
     }
 
     @keyframes fadeIn {
@@ -179,7 +185,7 @@
       width: 100%;
       height: 75vh;
       min-height: 500px;
-      background-color: #111;
+      background-color: #110000;
       display: flex;
       align-items: flex-end;
       padding: 50px 5%;
@@ -194,8 +200,17 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.5;
-      filter: grayscale(100%);
+      opacity: 0.45;
+      filter: grayscale(100%) contrast(120%);
+    }
+
+    /* Overlay gradasi merah gelap halus di atas hero */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(230, 0, 0, 0.15) 100%);
+      z-index: 1;
     }
 
     .hero-content {
@@ -207,7 +222,7 @@
     .hero-badge {
       display: inline-block;
       background-color: var(--accent);
-      color: #000;
+      color: #ffffff;
       font-size: 0.65rem;
       font-weight: 900;
       padding: 4px 10px;
@@ -234,21 +249,22 @@
     .btn {
       display: inline-block;
       padding: 14px 32px;
-      background-color: var(--text);
-      color: var(--bg);
+      background-color: var(--accent);
+      color: #ffffff;
       font-weight: 900;
       font-size: 0.8rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid var(--text);
+      border: 1px solid var(--accent);
       transition: 0.2s;
     }
 
     .btn:hover {
       background-color: transparent;
-      color: #fff;
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     /* === 2. SHOP PAGE === */
@@ -331,7 +347,7 @@
       top: 10px;
       left: 10px;
       background-color: var(--accent);
-      color: #000;
+      color: #ffffff;
       font-size: 0.6rem;
       font-weight: 900;
       padding: 3px 6px;
@@ -359,6 +375,7 @@
       font-size: 0.85rem;
       font-weight: 900;
       margin-top: 8px;
+      color: var(--accent);
     }
 
     /* === 3. LOOKBOOK PAGE === */
@@ -379,6 +396,11 @@
       background-color: #111;
       overflow: hidden;
       border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+
+    .lookbook-item:hover {
+      border-color: var(--accent);
     }
 
     .lookbook-img {
@@ -407,6 +429,7 @@
       font-weight: 900;
       letter-spacing: 3px;
       margin-bottom: 20px;
+      color: var(--accent);
     }
 
     .manifesto-container p {
@@ -436,6 +459,7 @@
       letter-spacing: 2px;
       margin-bottom: 12px;
       text-transform: uppercase;
+      color: var(--accent);
     }
 
     .footer-col p, .footer-col a {
@@ -453,7 +477,7 @@
     .copyright {
       text-align: center;
       font-size: 0.7rem;
-      color: #444;
+      color: #555;
       border-top: 1px solid var(--border);
       padding-top: 15px;
     }
@@ -536,7 +560,6 @@
   <!-- ==================== PAGE 1: HOME PAGE ==================== -->
   <div id="page-home" class="page-section active">
     <section class="hero">
-      <!-- GANTI FOTO BANNER HOME DI SINI -->
       <img src="IMG-20260827-WA0074.jpg" class="hero-bg" alt="Aclester Home">
       <div class="hero-content">
         <span class="hero-badge">NEW SEASON RELEASE</span>
@@ -565,7 +588,6 @@
         <a class="product-card">
           <div class="product-img-wrap">
             <span class="product-badge">AVAILABLE</span>
-            <!-- GANTI GAMBAR PRODUK 1 DI SINI -->
             <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80" class="product-img" alt="Tees">
           </div>
           <div class="product-info">
@@ -579,7 +601,6 @@
         <a class="product-card">
           <div class="product-img-wrap">
             <span class="product-badge">LIMITED</span>
-            <!-- GANTI GAMBAR PRODUK 2 DI SINI -->
             <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" class="product-img" alt="Hoodie">
           </div>
           <div class="product-info">
@@ -593,7 +614,6 @@
         <a class="product-card">
           <div class="product-img-wrap">
             <span class="product-badge">AVAILABLE</span>
-            <!-- GANTI GAMBAR PRODUK 3 DI SINI -->
             <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80" class="product-img" alt="Hat">
           </div>
           <div class="product-info">
@@ -607,7 +627,6 @@
         <a class="product-card">
           <div class="product-img-wrap">
             <span class="product-badge">AVAILABLE</span>
-            <!-- GANTI GAMBAR PRODUK 4 DI SINI -->
             <img src="https://images.unsplash.com/photo-1572375992501-4b0892d50c69?auto=format&fit=crop&w=800&q=80" class="product-img" alt="Sticker">
           </div>
           <div class="product-info">
@@ -627,11 +646,9 @@
       <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 20px;">Dokumentasi pergerakan panggung dan jalanan Aclester.</p>
 
       <div class="lookbook-grid">
-        <!-- FOTO LOOKBOOK 1 -->
         <div class="lookbook-item">
           <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=80" class="lookbook-img" alt="Gigs Photo">
         </div>
-        <!-- FOTO LOOKBOOK 2 -->
         <div class="lookbook-item">
           <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80" class="lookbook-img" alt="Moshpit Photo">
         </div>
@@ -669,31 +686,27 @@
       </div>
     </div>
     <div class="copyright">
-      &copy; 2026 ACLESTER WORLDWIDE. ALL RIGHTS RESERVED.
+      © 2026 ACLESTER WORLDWIDE. ALL RIGHTS RESERVED.
     </div>
   </footer>
 
-  <!-- SCRIPT SWITCH PAGE (TAMPILAN TERPISAH TANPA SCROLL) -->
+  <!-- SCRIPT SWITCH PAGE -->
   <script>
     function switchPage(pageId, element) {
-      // 1. Sembunyikan semua halaman
       const pages = document.querySelectorAll('.page-section');
       pages.forEach(page => page.classList.remove('active'));
 
-      // 2. Tampilkan halaman yang dipilih
       const targetPage = document.getElementById('page-' + pageId);
       if (targetPage) {
         targetPage.classList.add('active');
       }
 
-      // 3. Update status active di menu navigasi
       const navLinks = document.querySelectorAll('.nav-link');
       navLinks.forEach(link => link.classList.remove('active'));
       if (element && element.classList.contains('nav-link')) {
         element.classList.add('active');
       }
 
-      // 4. Scroll otomatis kembali ke paling atas setiap ganti halaman
       window.scrollTo(0, 0);
     }
   </script>
